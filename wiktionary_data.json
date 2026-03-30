@@ -5,16 +5,22 @@
             "Middle-English":[
                 {"word":"eye","link":"https:\/\/en.wiktionary.org\/#Middle_English:_eye"},
                 {"word":"y\u00eb","link":"https:\/\/en.wiktionary.org\/\/wiki\/ye#Middle_English"},
-                {"word":"eyghe","link":"https:\/\/en.wiktionary.org\/\/wiki\/eyghe#Middle_English"}],
+                {"word":"eyghe","link":"https:\/\/en.wiktionary.org\/\/wiki\/eyghe#Middle_English"},
+                {"Early Middle English": ["/ˈeːɣə/", " /ˈeːjə/"], "Non-Nothern" : ["/ˈei̯(ə)/", "/ˈiː(ə)/"], "Northern" : ["/ˈei̯/", "/eː/"]}],
             "Old-English":[
-                {"word":"\u0113age","link":"https:\/\/en.wiktionary.org\/\/wiki\/eage#Old_English"}],
+                {"word":"\u0113age","link":"https:\/\/en.wiktionary.org\/\/wiki\/eage#Old_English"},
+                {"~" : ["/ˈæ͜ɑː.ɣe/"]}],
             "Proto-West-Germanic":[
-                {"word":"*aug\u0101","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-West_Germanic\/aug%C4%81"}],
+                {"word":"*aug\u0101","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-West_Germanic\/aug%C4%81", "Pronunciation":"\/a\u026a\/"},
+                {"~" : [""]}], 
             "Proto-Germanic":[
-                {"word":"*aug\u00f4","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Germanic\/aug%C3%B4"}],
+                {"word":"*aug\u00f4","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Germanic\/aug%C3%B4", "Pronunciation":"\/a\u026a\/"},
+                {"~" : ["/ˈɑu̯.ɣɔːː/"]}], 
             "Proto-Indo-European":[
-                {"word":"*h\u2083ok\u02b7-","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Indo-European\/h%E2%82%83ok%CA%B7-"},
-                {"word":"*h\u2083ek\u02b7-","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Indo-European\/h%E2%82%83ek%CA%B7-"}]}},
+                {"word":"*h\u2083ok\u02b7-","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Indo-European\/h%E2%82%83ok%CA%B7-", "Pronunciation":"\/a\u026a\/"},
+                {"word":"*h\u2083ek\u02b7-","link":"https:\/\/en.wiktionary.org\/\/wiki\/Reconstruction:Proto-Indo-European\/h%E2%82%83ek%CA%B7-", "Pronunciation":"\/a\u026a\/"},
+                {"~" : ["", ""]}]
+            }},
     "Pronunciation":"\/a\u026a\/"},
     {"English Word":"'bomb'",
     "Etymologies":{

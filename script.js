@@ -43,36 +43,74 @@ async function performSearch(searchTerm) {
             languages = languages.map(lang => LANGS_CONV[lang] || lang);
 
             // format of wordInfo is [{word: "word1", link: "link1"}, {word: "word2", link: "link2"}, ...]
-            placeholder = [{word: searchTerm, link: ""}];
+            placeholder = [{word: searchTerm +"/", link: "", "pronunciation": [results[0]["Pronunciation"]]}];
             wordInfo = [placeholder].concat(Object.values(etym));
-
+            // wordInfo = infoConcat(etym);
             
             console.log("Info: ", wordInfo);
             // retrieve words, not links
 
-            console.log(languages);
+            console.log("Languages: ", languages);
             // console.log(wordForms);
-            wordForms = wordInfo.map(info => info.map(item => item["word"]).join("/"));
-            console.log(wordForms);
-
-            // Build relationship labels per edge when possible; otherwise fall back later in constructGraph.
-            const relationshipLabels = Object.values(etym).map(stepEntries => {
-                if (!Array.isArray(stepEntries) || stepEntries.length === 0) {
-                    return null;
-                }
-
-                const firstEntry = stepEntries[0] || {};
-                return firstEntry.relationship || firstEntry.relation || firstEntry.type || firstEntry.note || null;
+            wordForms = wordInfo.map(info => {
+                words = info.map(item => item["word"] || "").join("/");;
+                return words[words.length - 1] === "/" ? words.slice(0, -1) : words;
             });
+            console.log("All Words Forms: ", wordForms);
 
-            constructGraph(languages, wordForms, relationshipLabels);
+            // pronunciations are stored as a separate dictionary at the end of each etymology, so we need to retrieve them separately  
+            pronunciations = grabPronunciations(wordInfo);
+        
+            // Build relationship labels per edge when possible; otherwise fall back later in constructGraph.
+            const relationshipLabels = grabRelationships(wordInfo);
+
+            constructGraph(languages, wordForms, pronunciations, relationshipLabels);
 
         });
 }
 
+function grabPronunciations(wordInfo) {
+    // first the first entry where pronuciation is a key
+    const pronunciations = [];
+    for (const info of wordInfo) {
+        // console.log("Info: ", info);
+        // if first entry (aka the modern english word), then grab from 'pronuciation' key
+        if (info[0].hasOwnProperty("pronunciation")) { pronunciations.push("{" + info[0].pronunciation + "}"); }
+
+        // no existing pronunciation info for this etymology
+        else if (Object.keys(info[info.length - 1]).includes("word")) { pronunciations.push(""); }
+
+        else {
+            const pronunciationEntry = info[info.length - 1];
+            // let's just grab the first pronuciation available for now, and we can expand later to include multiple pronunciations if they exist
+            pronunciations.push("{" + Object.values(pronunciationEntry)[0][0] + "}");
+        }
+    }
+    console.log("Pronunciations: ", pronunciations);
+    return pronunciations;
+}
+
+function grabRelationships(wordInfo) {
+    // Object.values(etym).map(stepEntries => {
+            //     if (!Array.isArray(stepEntries) || stepEntries.length === 0) {
+            //         return null;
+            //     }
+
+            //     const firstEntry = stepEntries[0] || {};
+            //     return firstEntry.relationship || firstEntry.relation || firstEntry.type || firstEntry.note || null;
+            // });
+    const relationshipLabels = [];
+    for (const info of wordInfo) {
+        let relationshipLabel = null;
+        relationshipLabels.push(relationshipLabel);
+    }
+    console.log("Relationship labels: ", relationshipLabels);
+    return relationshipLabels;
+}
+
 // This function was generated with the help of GitHub Copilot and was modified accordingly.
 // It is a very basic implementation of a graph visualization using D3.js, and will be expanded later to include more complex relationships and interactivity.
-function constructGraph(langPath, wordPath, relationshipPath = []) {
+function constructGraph(langPath, wordPath, pronunciations, relationshipPath = []) {
     // Constructing a simple static linear graph with D3.js showing historical word evolution
     // To be expanded later to include multiple, complex relationships
 
