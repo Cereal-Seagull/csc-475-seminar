@@ -247,7 +247,8 @@ function constructGraph(langPath, wordPath, pronunciations, relationshipPath = [
     const graphLayer = svg.append("g")
         .attr("id", "graph-layer")
         .attr("class", "graph-layer")
-        .attr("clip-path", "url(#graph-clip)");
+        .attr("clip-path", "url(#graph-clip)")
+        .attr("display", "flex");
 
     // Draw links with arrows
     graphLayer.append("g")

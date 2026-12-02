@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seminar Placeholder</title>
+    <title>LinguaDrift</title>
 
     <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
@@ -17,23 +17,33 @@
 
 <body onload="initialize()">
     <!-- Header -->
-    <div id="header">
-        <h1> Placeholder Headerbar </h1>
+    <div id="header-container">
+        <div id="title">
+            <h1 id="header">LinguaDrift</h1>
+            <h2>A Searchable Graphical Database of Language Change based on Wiktionary’s Etymological and Phonetic Data</h2>
+        </div>
+        <p> A CSC-475 Seminar Project by William Zoeller</p>
+        <p> Trace a word through its historical development and see how each step changes! </p>
     </div>
 
     <!-- Searchbar -->  
      <div id="search-container">
-        <input type="text" id="search-input" placeholder="Search..." onkeypress="if(event.key === 'Enter') performSearch(this.value)">
-        <button id="search-button" onclick="performSearch(document.getElementById('search-input').value)">Search</button>
+        <input type="text" id="search-input" placeholder="Enter an English word..." onkeypress="if(event.key === 'Enter') performSearch(this.value)">
+        <button id="search-button" onclick="performSearch(document.getElementById('search-input').value)">Construct Graph</button>
      </div>
 
     <!-- Main content - for use in displaying graphs -->
      <div id="graph-container">
+     </div>
 
+    <!-- Sub content - explanation, WIP research project -->
+     <div id="sub-content">
+        <p>This is a work in progress research project for Furman's CSC-475 seminar class. The goal of this project is to create a searchable graphical database of language change based on Wiktionary's etymological and phonetic data. The database will allow users to trace the historical development of English words and see how each step changes. The project is still in its early stages, but I hope to have a much more functional prototype by the end of the semester. </p>
+        <p>If you're interested in this project, please check out the Git repository found <a href="https://github.com/Cereal-Seagull/csc-475-seminar.git ">here</a>.</p>
      </div>
 
     <!-- Footer -->
      <div id="footer">
-            <p>Placeholder Footer</p>
+            <p>LinguaDrift &copy; 2026</p>
     </div>
 </body>
